@@ -361,7 +361,14 @@ a { color: inherit; }
 .card__body { display: flex; flex-direction: column; flex: 1; padding: 18px 18px 18px; }
 .card__name { font-family: var(--f-display); font-weight: 700; font-size: 18px; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
 .card__desc { color: var(--smoke); font-size: 14.5px; line-height: 1.45; margin: 8px 0 0; }
-.card__note { margin: 6px 0 0; font-size: 13px; color: var(--smoke); }
+.bprice { display: grid; gap: 4px; margin: 10px 0 0; padding: 9px 12px; border: 1px solid var(--line-2); border-left: 3px solid var(--ember); border-radius: 10px; background: var(--coal-3); font-size: 13.5px; line-height: 1.35; }
+.bprice span { display: flex; align-items: center; gap: 6px; }
+.bprice svg { width: 15px; height: 15px; flex: none; color: var(--ember); }
+.bprice b { color: #fff; white-space: nowrap; }
+.bprice__other { color: var(--smoke); padding-left: 21px; }
+.line__bp { display: block; font-size: 12.5px; margin-top: 2px; color: var(--smoke); }
+.line__bp--on { color: var(--ember-hi); font-weight: 700; }
+.notice--price { border-color: var(--ember); }
 .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; }
 .card__price { font-family: var(--f-display); font-weight: 800; font-size: 20px; letter-spacing: -0.01em; white-space: nowrap; }
 

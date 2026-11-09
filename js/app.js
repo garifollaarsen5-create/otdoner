@@ -34,13 +34,39 @@ function orderBranch() {
   return state.order.type === "pickup" ? state.order.branch : null;
 }
 
-// «ЖК Дукатта: 990 ₸» — филиалда бағасы басқа тағамдарға ескерту
+// Филиалда бағасы басқа тағамдар: карточкада екі бағаны да анық көрсетеміз
 function branchPriceNote(item) {
   if (!item.branchPrice) return "";
-  return Object.entries(item.branchPrice).map(([id, price]) => {
+  const rows = Object.entries(item.branchPrice).map(([id, price]) => {
     const b = BRANCHES.find((x) => x.id === id);
-    return b ? `<p class="card__note">${escapeHtml(t("menu.branchPrice").replace("{b}", tr(b.name)).replace("{p}", formatPrice(price)))}</p>` : "";
+    return b ? `<span>${icon("pin")}${escapeHtml(t("menu.bpHere").replace("{b}", tr(b.name)))} — <b>${formatPrice(price)}</b></span>` : "";
   }).join("");
+  return `<p class="bprice">${rows}<span class="bprice__other">${escapeHtml(t("menu.bpOther"))} — <b>${formatPrice(item.price)}</b></span></p>`;
+}
+
+// Себет жолындағы түсіндірме: қай филиалдың бағасы қолданылды
+function linePriceNote(l) {
+  const bp = l.item.branchPrice;
+  if (!bp || l.item.variants) return "";
+  const cur = orderBranch();
+  if (bp[cur]) {
+    const b = BRANCHES.find((x) => x.id === cur);
+    return `<span class="line__bp line__bp--on">${escapeHtml(t("cart.bpApplied").replace("{b}", tr(b.name)))}</span>`;
+  }
+  return Object.entries(bp).map(([id, price]) => {
+    const b = BRANCHES.find((x) => x.id === id);
+    return b ? `<span class="line__bp">${escapeHtml(t("cart.bpIf").replace("{b}", tr(b.name)).replace("{p}", formatPrice(price)))}</span>` : "";
+  }).join("");
+}
+
+// Форма: таңдалған филиалда себеттегі кейбір тағамның бағасы басқа болса — ескерту
+function branchNoticeHtml() {
+  const cur = orderBranch();
+  const hit = cur ? cartLines().filter((l) => !l.item.variants && l.item.branchPrice && l.item.branchPrice[cur]) : [];
+  if (!hit.length) return "";
+  const b = BRANCHES.find((x) => x.id === cur);
+  const items = hit.map((l) => `${l.name} — ${formatPrice(l.price)}`).join(", ");
+  return `<p class="notice notice--price" role="status">${icon("pin")}<span>${escapeHtml(t("order.bpNotice").replace("{b}", tr(b.name)).replace("{items}", items))}</span></p>`;
 }
 
 function cartLines() {
@@ -455,7 +481,7 @@ function renderSheet() {
         <div class="line__img">${l.img ? `<img src="img/menu/${l.img}-s.webp" alt="" loading="lazy">` : ""}</div>
         <div>
           <p class="line__name">${escapeHtml(l.name)}</p>
-          <div class="line__unit">${formatPrice(l.price)}</div>
+          <div class="line__unit">${formatPrice(l.price)}${linePriceNote(l)}</div>
           <div class="line__row">
             ${stepperHtml(l.key, l.qty, true)}
             <span class="line__sum">${formatPrice(l.price * l.qty)}</span>
@@ -489,7 +515,8 @@ function renderSheet() {
         <option value="" ${o.branch ? "" : "selected"} disabled>${t("order.branchPh")}</option>${branchOpts}
       </select>
       <span class="field__err">${t("order.err.branch")}</span>
-    </div>` : `
+    </div>
+    ${branchNoticeHtml()}` : `
     <p class="notice" role="note">${icon("pin")}<span>${t("order.zoneOnly")}</span></p>
     ${freeBarHtml()}
     <div class="field" data-field="zone">
@@ -777,7 +804,14 @@ function bindSheet() {
   });
 
   sheet.addEventListener("change", (e) => {
-    if (e.target.id === "f-zone" || e.target.id === "f-branch") {
+    if (e.target.id === "f-branch") {
+      readForm();
+      renderSheet();
+      const sel = $("#f-branch");
+      if (sel) sel.focus();
+      return;
+    }
+    if (e.target.id === "f-zone") {
       readForm();
       renderFoot();
     }
