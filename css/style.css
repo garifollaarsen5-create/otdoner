@@ -361,6 +361,7 @@ a { color: inherit; }
 .card__body { display: flex; flex-direction: column; flex: 1; padding: 18px 18px 18px; }
 .card__name { font-family: var(--f-display); font-weight: 700; font-size: 18px; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
 .card__desc { color: var(--smoke); font-size: 14.5px; line-height: 1.45; margin: 8px 0 0; }
+.card__note { margin: 6px 0 0; font-size: 13px; color: var(--smoke); }
 .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; }
 .card__price { font-family: var(--f-display); font-weight: 800; font-size: 20px; letter-spacing: -0.01em; white-space: nowrap; }
 

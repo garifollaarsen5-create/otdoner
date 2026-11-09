@@ -24,7 +24,23 @@ function findItem(key) {
   const f = item.flavors ? item.flavors.find((x) => x.id === flavorId) : null;
   if ((item.variants && !v) || (item.flavors && !f)) return null;
   const name = [tr(item.name), f && tr(f), v && tr(v)].filter(Boolean).join(" ");
-  return { item, key, price: v ? v.price : item.price, name, img: (f && f.img) || item.img };
+  const base = v ? v.price : item.price;
+  const bp = !v && item.branchPrice && item.branchPrice[orderBranch()];
+  return { item, key, price: bp || base, base, name, img: (f && f.img) || item.img };
+}
+
+// Алып кететін филиал таңдалса — сол филиалдың бағасы қолданылады
+function orderBranch() {
+  return state.order.type === "pickup" ? state.order.branch : null;
+}
+
+// «ЖК Дукатта: 990 ₸» — филиалда бағасы басқа тағамдарға ескерту
+function branchPriceNote(item) {
+  if (!item.branchPrice) return "";
+  return Object.entries(item.branchPrice).map(([id, price]) => {
+    const b = BRANCHES.find((x) => x.id === id);
+    return b ? `<p class="card__note">${escapeHtml(t("menu.branchPrice").replace("{b}", tr(b.name)).replace("{p}", formatPrice(price)))}</p>` : "";
+  }).join("");
 }
 
 function cartLines() {
@@ -102,7 +118,7 @@ function setLine([ref, qty, note]) {
 function setFullPrice(item) {
   return (item.set || []).reduce((sum, [ref, qty]) => {
     const it = SET_EXTRAS[ref] || ref === "chicken-pcs" ? null : findItem(ref);
-    return sum + (it ? it.price * qty : 0);
+    return sum + (it ? it.base * qty : 0);
   }, 0);
 }
 
@@ -181,6 +197,7 @@ function renderMenu() {
         <h3 class="card__name">${escapeHtml(tr(item.name))}</h3>
         ${item.people ? `<span class="card__people">${icon("people")}${t("set.people").replace("{n}", item.people)}</span>` : ""}
         ${item.desc ? `<p class="card__desc">${escapeHtml(tr(item.desc))}</p>` : ""}
+        ${branchPriceNote(item)}
         ${setHtml(item)}
         ${flavors}
         ${sizes}
@@ -760,7 +777,7 @@ function bindSheet() {
   });
 
   sheet.addEventListener("change", (e) => {
-    if (e.target.id === "f-zone") {
+    if (e.target.id === "f-zone" || e.target.id === "f-branch") {
       readForm();
       renderFoot();
     }

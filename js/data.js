@@ -176,7 +176,7 @@ const MENU = [
 
   // ---- Снэктер ----
   {
-    id: "fries", cat: "snacks", img: "fries", price: 890,
+    id: "fries", cat: "snacks", img: "fries", price: 890, branchPrice: { dukat: 990 },
     name: { kz: "Картоп фри", ru: "Картофель фри" },
     desc: {
       kz: "Алтын түстес, қытырлақ классикалық картоп фри.",
@@ -184,7 +184,7 @@ const MENU = [
     },
   },
   {
-    id: "wedges", cat: "snacks", img: "wedges", price: 990,
+    id: "wedges", cat: "snacks", img: "wedges", price: 990, branchPrice: { dukat: 1090 },
     name: { kz: "Картоп тілімдері", ru: "Картофельные дольки" },
     desc: {
       kz: "Сырты қытырлақ, іші жұмсақ алтын түстес картоп тілімдері.",
@@ -192,7 +192,7 @@ const MENU = [
     },
   },
   {
-    id: "nuggets", cat: "snacks", img: "nuggets", price: 990,
+    id: "nuggets", cat: "snacks", img: "nuggets", price: 990, branchPrice: { dukat: 1090 },
     name: { kz: "Наггетстер", ru: "Наггетсы" },
     desc: {
       kz: "Алтын түстес қытырлақ қабықтағы жұмсақ тауық еті.",
@@ -281,6 +281,7 @@ const MENU = [
   },
 ];
 
+// branchPrice: { филиал id: баға } — сол филиалдан алып кеткенде басқа баға (мыс. ЖК Дукат).
 // Жұмыс уақыты: open/close — минутпен (Ақтау уақыты). allDay — тәулік бойы.
 const BRANCHES = [
   {
