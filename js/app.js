@@ -10,7 +10,7 @@ const state = {
   flavor: {},             // fuse → "peach" сияқты таңдалған дәм
   cart: readCart(),       // { "doner-beef": 2, "chicken:9": 1, "fuse:1:peach": 1 }
   view: "cart",           // cart | form | done
-  order: { type: "pickup", pay: "kaspi" },
+  order: { type: "delivery", pay: "kaspi" },
   lastWaUrl: "",
 };
 
@@ -504,8 +504,8 @@ function renderSheet() {
     <div class="field">
       <span class="field__label" id="lbl-type">${t("order.type")}</span>
       <div class="seg" role="group" aria-labelledby="lbl-type">
-        <button type="button" class="seg__btn" data-type="pickup" aria-pressed="${o.type === "pickup"}">${icon("walk")}<span>${t("order.pickup")}</span></button>
         <button type="button" class="seg__btn" data-type="delivery" aria-pressed="${o.type === "delivery"}">${icon("scooter")}<span>${t("order.delivery")}</span></button>
+        <button type="button" class="seg__btn" data-type="pickup" aria-pressed="${o.type === "pickup"}">${icon("walk")}<span>${t("order.pickup")}</span></button>
       </div>
     </div>
     ${o.type === "pickup" ? `
