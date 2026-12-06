@@ -334,7 +334,7 @@ const MENU = [
   {
     id: "piko", cat: "drinks", img: "drink-piko-orange",
     name: { kz: "Piko Pulpy", ru: "Piko Pulpy" }, desc: null,
-    variants: [{ ...VOL.s025, price: 400 }, { ...VOL.s05, price: 650 }, { ...VOL.s1, price: 900 }],
+    variants: [{ ...VOL.s025, price: 400 }, { ...VOL.s05, price: 600 }, { ...VOL.s1, price: 900 }],
     flavors: [
       { id: "orange", kz: "Апельсин",      ru: "Апельсин",         img: "drink-piko-orange" },
       { id: "grape",  kz: "Жүзім-алоэ",    ru: "Виноград-алоэ",    img: "drink-piko-grape" },
